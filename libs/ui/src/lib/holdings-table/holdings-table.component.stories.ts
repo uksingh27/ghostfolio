@@ -65,6 +65,13 @@ export const Default: Story = {
   }
 };
 
+export const WithMarketPrice: Story = {
+  args: {
+    ...Default.args,
+    showMarketPrice: true
+  }
+};
+
 export const Simple: Story = {
   args: {
     ...Default.args,

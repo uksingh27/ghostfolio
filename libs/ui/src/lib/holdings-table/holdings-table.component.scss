@@ -12,5 +12,16 @@
         max-width: 0;
       }
     }
+
+    &.with-market-price {
+      @media (min-width: 992px) {
+        // Truncate long names to make room for the other columns
+        .mat-column-nameWithSymbol {
+          max-width: 0;
+          min-width: 12rem;
+          width: 100%;
+        }
+      }
+    }
   }
 }

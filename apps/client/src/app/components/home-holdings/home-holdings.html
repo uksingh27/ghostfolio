@@ -39,6 +39,7 @@
         <gf-holdings-table
           [holdings]="holdings"
           [locale]="locale()"
+          [showMarketPrice]="true"
           (holdingClicked)="onHoldingClicked($event)"
         />
         @if (hasPermissionToCreateActivity && (holdings?.length ?? 0) > 0) {

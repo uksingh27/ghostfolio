@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+
+- Added the market price to the holdings table on the home page
+
 ### Changed
 
 - Harmonized the default expiration date to one month in the create or update access dialog

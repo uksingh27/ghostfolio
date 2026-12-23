@@ -61,6 +61,7 @@ export class GfHoldingsTableComponent {
 
   public readonly mode = input<'default' | 'simple'>('default');
   public readonly pageSize = model(Number.MAX_SAFE_INTEGER);
+  public readonly showMarketPrice = input(false);
 
   public readonly holdingClicked = output<AssetProfileIdentifier>();
 
@@ -78,6 +79,10 @@ export class GfHoldingsTableComponent {
 
     if (this.hasPermissionToShowQuantities()) {
       columns.push('quantity');
+    }
+
+    if (this.showMarketPrice()) {
+      columns.push('marketPrice');
     }
 
     if (this.hasPermissionToShowValues()) {
