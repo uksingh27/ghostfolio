@@ -11,7 +11,10 @@ export interface HoldingsTableItem
     Partial<
       Pick<
         PortfolioPosition,
-        'netPerformanceWithCurrencyEffect' | 'quantity' | 'valueInBaseCurrency'
+        | 'marketPrice'
+        | 'netPerformanceWithCurrencyEffect'
+        | 'quantity'
+        | 'valueInBaseCurrency'
       >
     > {
   assetProfile: Omit<

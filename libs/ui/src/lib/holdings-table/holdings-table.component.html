@@ -4,6 +4,7 @@
     mat-table
     matSort
     [class.simple]="mode() === 'simple'"
+    [class.with-market-price]="showMarketPrice()"
     [dataSource]="dataSource"
     [matSortActive]="sortActive()"
     [matSortDirection]="sortDirection()"
@@ -107,6 +108,34 @@
             [value]="element.quantity"
           />
         </div>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="marketPrice">
+      <th
+        *matHeaderCellDef
+        class="d-none d-lg-table-cell justify-content-end px-1"
+        mat-header-cell
+        mat-sort-header
+      >
+        <ng-container i18n>Market Price</ng-container>
+      </th>
+      <td
+        *matCellDef="let element"
+        class="d-none d-lg-table-cell px-1 text-nowrap"
+        mat-cell
+      >
+        @if (!isCashPosition(element.assetProfile)) {
+          <div class="d-flex justify-content-end">
+            <gf-value
+              [isCurrency]="true"
+              [isLoading]="isLoading()"
+              [locale]="locale()"
+              [unit]="element.assetProfile.currency"
+              [value]="element.marketPrice"
+            />
+          </div>
+        }
       </td>
     </ng-container>
 
